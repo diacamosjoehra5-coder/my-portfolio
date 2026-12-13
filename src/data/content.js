@@ -3,8 +3,6 @@ import {
   BookOpen,
   Bot,
   Braces,
-  Car,
-  ClipboardCheck,
   Code,
   Coffee,
   Database,
@@ -12,10 +10,10 @@ import {
   FileCode,
   Github,
   GraduationCap,
-  HeartPulse,
   Layers,
   Lightbulb,
   Mail,
+  MessageCircle,
   MapPin,
   Network,
   PenTool,
@@ -44,8 +42,8 @@ export const navLinks = [
 export const socials = [
   {
     label: 'GitHub',
-    handle: '@yourusername',
-    href: 'https://github.com/yourusername',
+    handle: '@diacamosjoehra5-coder',
+    href: 'https://github.com/diacamosjoehra5-coder',
     icon: Github,
   },
   {
@@ -166,92 +164,46 @@ export const skills = [
   },
 ]
 
-export const projects = [
+const githubRepositories = [
   {
-    id: 'car-monitoring',
-    title: 'Car Monitoring Management System',
-    category: 'Academic Project',
-    year: '2024',
-    status: 'Academic project · Completed',
-    icon: Car,
+    name: 'Local-Development-Intelligence-and-Inter-Government-Coordination-System',
+    language: null,
+    icon: Network,
     visual: 'from-[#F5ECE1] via-[#EFE3D5] to-[#E6D4C0]',
-    summary:
-      'A records-driven system for tracking vehicles, maintenance schedules, and service history.',
-    description:
-      'Built as an academic project, this system centralizes vehicle records, owner information, maintenance schedules, and service logs so staff can monitor fleet condition and reduce manual paperwork.',
-    highlights: [
-      'Vehicle and owner record management',
-      'Maintenance scheduling with service history',
-      'Simple dashboard for status monitoring',
-      'Organized data entry and reporting workflows',
-    ],
-    tech: ['PHP', 'MySQL', 'HTML & CSS', 'JavaScript'],
-    source: 'https://github.com/yourusername',
+    image: 'https://opengraph.githubassets.com/1/diacamosjoehra5-coder/Local-Development-Intelligence-and-Inter-Government-Coordination-System',
   },
   {
-    id: 'faculty-clearance',
-    title: 'Faculty Clearance Management System',
-    category: 'Academic Project',
-    year: '2024',
-    status: 'Academic project · Completed',
-    icon: ClipboardCheck,
+    name: 'chatbott',
+    language: 'JavaScript',
+    icon: MessageCircle,
     visual: 'from-[#F2EADF] via-[#E9DCCB] to-[#DFCBB5]',
-    summary:
-      'A structured workflow for submitting, reviewing, and approving faculty clearance requests.',
-    description:
-      'An academic project designed to replace paper-based clearance processing with a clear digital workflow. Requests move through defined stages, giving faculty and administrators a shared view of status and requirements.',
-    highlights: [
-      'Digital clearance request submission',
-      'Multi-step review and approval flow',
-      'Status tracking for faculty and staff',
-      'Centralized records for completed clearances',
-    ],
-    tech: ['PHP', 'MySQL', 'JavaScript'],
-    source: 'https://github.com/yourusername',
-  },
-  {
-    id: 'clinic-information-system',
-    title: 'Small Clinic Information System',
-    category: 'Academic Project',
-    year: '2023',
-    status: 'Academic project · Completed',
-    icon: HeartPulse,
-    visual: 'from-[#F6EEE5] via-[#EDE0D1] to-[#E3D0BB]',
-    summary:
-      'A lightweight information system for patient records, appointments, and clinic inventory.',
-    description:
-      'Created for a small clinic setting, this project focuses on keeping patient information, appointment schedules, and basic inventory organized in one place. The interface prioritizes quick entry and easy retrieval of records.',
-    highlights: [
-      'Patient profile and visit records',
-      'Appointment scheduling overview',
-      'Basic medicine and supply inventory',
-      'Search-friendly, organized data views',
-    ],
-    tech: ['Java', 'MySQL', 'UI Design'],
-    source: 'https://github.com/yourusername',
-  },
-  {
-    id: 'campus-guide-ai',
-    title: 'Campus Guide AI',
-    category: 'Development Project',
-    year: '2025',
-    status: 'Development project · In progress',
-    icon: Bot,
-    visual: 'from-[#F3EAE1] via-[#EBDCCA] to-[#E0CBB4]',
-    summary:
-      'An AI-assisted campus companion for finding offices, schedules, and everyday student information.',
-    description:
-      'An ongoing personal project exploring how conversational interfaces can make campus information easier to find. The goal is a friendly assistant that answers common student questions and points people to the right place or office.',
-    highlights: [
-      'Conversational campus information assistant',
-      'Guided answers for common student questions',
-      'Responsive React chat interface',
-      'Python service layer for AI experiments',
-    ],
-    tech: ['React', 'Python', 'REST APIs'],
-    source: 'https://github.com/yourusername',
+    image: 'https://opengraph.githubassets.com/1/diacamosjoehra5-coder/chatbott',
   },
 ]
+
+export const projects = githubRepositories.map(({ name, language, icon, visual }) => {
+  const languageLabel = language ?? 'Language not detected'
+  return {
+    id: name,
+    title: name,
+    category: 'GitHub Repository',
+    year: '2026',
+    status: `Public repository · ${languageLabel}`,
+    icon,
+    visual,
+    summary: language
+      ? `Public GitHub repository written primarily in ${language}.`
+      : 'Public GitHub repository; no primary language is listed.',
+    description: 'Open the repository on GitHub to explore its source code, files, and README.',
+    highlights: [
+      `Repository: ${name}`,
+      `Primary language: ${languageLabel}`,
+      'Browse source and README on GitHub',
+    ],
+    tech: [languageLabel],
+    source: `https://github.com/diacamosjoehra5-coder/${name}`,
+  }
+})
 
 export const education = [
   {

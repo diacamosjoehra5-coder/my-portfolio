@@ -2,7 +2,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   GraduationCap,
-  Image as ImageIcon,
   Mail,
   Sparkles,
 } from 'lucide-react'
@@ -98,39 +97,33 @@ export default function Hero() {
                 className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2.5rem] border border-caramel/40"
               />
 
-              <div
-                role="img"
-                aria-label={`Portrait placeholder for ${profile.name}`}
-                className="relative overflow-hidden rounded-[2.5rem] border border-white/70 bg-gradient-to-br from-cream via-beige to-[#e4d3c1] shadow-lift"
-              >
-                <div className="bg-dots absolute inset-0 opacity-40" aria-hidden="true" />
+              <div className="relative overflow-hidden rounded-[2.5rem] border border-white/70 bg-[#e4d3c1] shadow-lift">
+                <img
+                  src={`${import.meta.env.BASE_URL}profile.jpg`}
+                  alt={`${profile.name}'s profile portrait`}
+                  className="absolute inset-0 h-full w-full object-cover object-center"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/55"
+                  aria-hidden="true"
+                />
 
                 <div className="relative flex aspect-[4/5] w-full flex-col justify-between p-6 sm:p-7">
                   <div className="flex items-center justify-between">
-                    <span className="rounded-full border border-white/70 bg-warmwhite/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-mocha backdrop-blur">
+                    <span className="rounded-full border border-white/40 bg-black/25 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur">
                       Portfolio · 2026
                     </span>
-                    <ImageIcon size={18} className="text-mocha/70" aria-hidden="true" />
                   </div>
 
-                  <div className="flex flex-col items-center justify-center text-center">
-                    <div className="flex h-28 w-28 items-center justify-center rounded-full border border-white/80 bg-warmwhite/80 font-display text-5xl font-medium text-espresso shadow-soft backdrop-blur">
-                      {profile.name.charAt(0)}
-                    </div>
-                    <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.22em] text-mocha">
-                      Profile photo coming soon
-                    </p>
-                  </div>
-
-                  <div className="flex items-center gap-3 rounded-2xl border border-white/70 bg-warmwhite/85 p-4 shadow-soft backdrop-blur">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-caramel/20 text-mocha">
+                  <div className="flex items-center gap-3 rounded-2xl border border-white/30 bg-black/35 p-4 text-white shadow-soft backdrop-blur">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white">
                       <GraduationCap size={19} aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="text-[13px] font-semibold leading-snug text-espresso">
+                      <p className="text-[13px] font-semibold leading-snug">
                         BS Information Technology
                       </p>
-                      <p className="mt-0.5 text-[11px] text-mocha">
+                      <p className="mt-0.5 text-[11px] text-white/80">
                         Student · Aspiring developer
                       </p>
                     </div>

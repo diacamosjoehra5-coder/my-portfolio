@@ -41,8 +41,19 @@ export default function ProjectModal({ project, onClose }) {
       />
 
       <div className="relative max-h-[92svh] w-full max-w-2xl animate-slide-up overflow-y-auto rounded-t-3xl bg-warmwhite shadow-lift sm:rounded-3xl">
-        <div className={`relative overflow-hidden bg-gradient-to-br ${project.visual} px-6 py-7 sm:px-8`}>
-          <div className="bg-dots absolute inset-0 opacity-60" aria-hidden="true" />
+        <div className={`relative overflow-hidden ${project.image ? '' : 'bg-gradient-to-br'} ${project.visual} px-6 py-7 sm:px-8`}>
+          {project.image ? (
+            <img
+              src={project.image}
+              alt={`${project.title} preview`}
+              className="absolute inset-0 w-full h-full object-cover opacity-80"
+              aria-hidden="true"
+            />
+          ) : (
+            <>
+              <div className="bg-dots absolute inset-0 opacity-60" aria-hidden="true" />
+            </>
+          )}
           <div className="relative flex items-start justify-between gap-4">
             <div className="flex items-center gap-4">
               <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/70 bg-warmwhite/80 text-espresso shadow-soft">

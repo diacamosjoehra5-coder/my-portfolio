@@ -16,13 +16,13 @@ export default function Projects() {
           <Reveal>
             <SectionHeading
               eyebrow="Projects"
-              title="Selected academic & development work."
-              description="Projects that helped me practice planning, building, and refining software — from database-backed systems to an in-progress AI assistant."
+              title="My public GitHub repositories."
+              description="Browse my public repositories, source code, and README files on GitHub."
             />
           </Reveal>
           <Reveal delay={120}>
             <span className="inline-flex items-center gap-2 rounded-full border border-coffee/10 bg-cream/60 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-mocha">
-              4 selected projects
+              {projects.length} public repositories
             </span>
           </Reveal>
         </div>
@@ -34,29 +34,40 @@ export default function Projects() {
               <Reveal key={project.id} delay={(index % 2) * 100}>
                 <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-coffee/10 bg-white shadow-soft transition duration-300 hover:-translate-y-1 hover:border-caramel/40 hover:shadow-lift">
                   <div
-                    className={`relative aspect-[16/10] overflow-hidden bg-gradient-to-br ${project.visual}`}
+                    className={`relative aspect-[16/10] overflow-hidden ${project.image ? '' : 'bg-gradient-to-br'} ${project.visual}`}
                   >
-                    <div className="bg-dots absolute inset-0 opacity-70" aria-hidden="true" />
-                    <span
-                      aria-hidden="true"
-                      className="absolute -right-4 -top-10 font-display text-[9rem] leading-none text-white/30"
-                    >
-                      0{index + 1}
-                    </span>
+                    {project.image ? (
+                      <img
+                        src={project.image}
+                        alt={`${project.title} preview`}
+                        className="absolute inset-0 w-full h-full object-cover opacity-90 transition-opacity duration-300 group-hover:opacity-100"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <>
+                        <div className="bg-dots absolute inset-0 opacity-70" aria-hidden="true" />
+                        <span
+                          aria-hidden="true"
+                          className="absolute -right-4 -top-10 font-display text-[9rem] leading-none text-white/30"
+                        >
+                          0{index + 1}
+                        </span>
 
-                    <span className="absolute left-5 top-5 rounded-full bg-warmwhite/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-mocha backdrop-blur">
-                      {project.category}
-                    </span>
+                        <span className="absolute left-5 top-5 rounded-full bg-warmwhite/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-mocha backdrop-blur">
+                          {project.category}
+                        </span>
 
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="flex h-20 w-20 items-center justify-center rounded-3xl border border-white/80 bg-warmwhite/80 text-espresso shadow-soft backdrop-blur-sm transition duration-500 group-hover:-translate-y-1 group-hover:rotate-3">
-                        <Icon size={34} strokeWidth={1.5} aria-hidden="true" />
-                      </span>
-                    </div>
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <span className="flex h-20 w-20 items-center justify-center rounded-3xl border border-white/80 bg-warmwhite/80 text-espresso shadow-soft backdrop-blur-sm transition duration-500 group-hover:-translate-y-1 group-hover:rotate-3">
+                            <Icon size={34} strokeWidth={1.5} aria-hidden="true" />
+                          </span>
+                        </div>
 
-                    <span className="absolute bottom-4 right-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-mocha/80">
-                      {project.year}
-                    </span>
+                        <span className="absolute bottom-4 right-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-mocha/80">
+                          {project.year}
+                        </span>
+                      </>
+                    )}
                   </div>
 
                   <div className="flex flex-1 flex-col p-6">
@@ -92,7 +103,7 @@ export default function Projects() {
                         href={project.source}
                         target="_blank"
                         rel="noreferrer"
-                        aria-label={`View source code for ${project.title} (placeholder link)`}
+                        aria-label={`View ${project.title} on GitHub`}
                         className="flex h-9 w-9 items-center justify-center rounded-full border border-coffee/15 text-mocha transition hover:border-caramel hover:bg-caramel hover:text-espresso"
                       >
                         <Github size={16} aria-hidden="true" />
@@ -107,7 +118,7 @@ export default function Projects() {
 
         <Reveal delay={120} className="mt-12 flex justify-center">
           <a
-            href="https://github.com/yourusername"
+            href="https://github.com/diacamosjoehra5-coder"
             target="_blank"
             rel="noreferrer"
             className="btn-secondary"
