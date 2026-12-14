@@ -25,9 +25,9 @@ export const profile = {
   name: 'Joehra',
   firstName: 'Joehra',
   role: 'Future IT Professional & Aspiring Developer',
-  email: 'joehra@example.com',
-  location: '[Your City, Philippines]',
-  university: '[University Name]',
+  email: 'diacamosjoehra5@gmail.com',
+  location: 'Davao City, Philippines',
+  university: 'Davao del Sur State College',
 }
 
 export const navLinks = [
@@ -54,8 +54,8 @@ export const socials = [
   },
   {
     label: 'Email',
-    handle: 'joehra@example.com',
-    href: 'mailto:joehra@example.com',
+    handle: 'diacamosjoehra5@gmail.com',
+    href: 'mailto:diacamosjoehra5@gmail.com',
     icon: Mail,
   },
 ]
@@ -63,14 +63,14 @@ export const socials = [
 export const heroFacts = [
   { label: 'Focus', value: 'Web & Software' },
   { label: 'Currently learning', value: 'React & Python' },
-  { label: 'Based in', value: '[Your City, PH]' },
+  { label: 'Based in', value: 'Davao City, PH' },
 ]
 
 export const aboutFacts = [
   {
     icon: MapPin,
     label: 'Location',
-    value: '[Your City, Philippines]',
+    value: 'Davao City, Philippines',
   },
   {
     icon: GraduationCap,
@@ -209,7 +209,7 @@ export const education = [
   {
     period: '20XX — Present',
     title: 'Bachelor of Science in Information Technology',
-    place: '[University Name] · [City, Philippines]',
+    place: 'Davao del Sur State College · Matti, Digos City, PH',
     description:
       'Building foundations in programming, database management, networking, and web development through coursework and hands-on academic projects.',
     tags: ['Web Development', 'Databases', 'Networking'],
