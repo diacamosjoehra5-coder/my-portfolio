@@ -181,7 +181,7 @@ const githubRepositories = [
   },
 ]
 
-export const projects = githubRepositories.map(({ name, language, icon, visual }) => {
+export const projects = githubRepositories.map(({ name, language, icon, visual, image }) => {
   const languageLabel = language ?? 'Language not detected'
   return {
     id: name,
@@ -191,6 +191,7 @@ export const projects = githubRepositories.map(({ name, language, icon, visual }
     status: `Public repository · ${languageLabel}`,
     icon,
     visual,
+    image,
     summary: language
       ? `Public GitHub repository written primarily in ${language}.`
       : 'Public GitHub repository; no primary language is listed.',
